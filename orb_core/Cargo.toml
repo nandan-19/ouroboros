@@ -1,0 +1,13 @@
+[package]
+name = "orb_core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Your existing dependencies for the ORB transport
+uuid = { version = "1.8", features = ["v4"] }
+get_if_addrs = "0.5"
+whoami = "1.5"
+# New dependencies for IPC serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
