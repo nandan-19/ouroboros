@@ -29,7 +29,7 @@ enum Commands {
         #[arg(short, long)]
         folder: PathBuf,
     },
-
+    GetPendingDetails,
     Reject {
         #[arg(short, long)]
         peer_id: String,
@@ -52,6 +52,7 @@ async fn main() {
         Commands::Folder { folder } => IpcRequest::SetFolder {
             folder_path: folder,
         },
+        Commands::GetPendingDetails => IpcRequest::GetPendingRequests,
         Commands::Breakup => IpcRequest::Breakup,
     };
 
@@ -91,6 +92,9 @@ async fn send_ipc_request(request: IpcRequest) -> Result<(), Box<dyn error::Erro
                             for peer in peers {
                                 println!("{} ({})", peer.node_id, peer.name);
                             }
+                        }
+                        ResponseData::PendingList(peer) => {
+                            println!("Request by: {} {}", peer.node_id, peer.name);
                         }
                     }
                 }

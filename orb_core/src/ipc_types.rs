@@ -38,6 +38,7 @@ pub struct DaemonStatePayload {
 pub enum ResponseData {
     DaemonStatus(DaemonStatePayload),
     PeerList(Vec<PeerInfo>),
+    PendingList(PeerInfo),
 }
 
 #[derive(Debug, Serialize, Deserialize)]

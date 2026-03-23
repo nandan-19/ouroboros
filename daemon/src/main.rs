@@ -1,6 +1,9 @@
+use std::sync::{Arc, RwLock};
 use std::{error::Error, path::Path};
 
-use orb_core::ipc_types::{DaemonState, DaemonStatePayload, IpcRequest, IpcResponse, ResponseData};
+use orb_core::ipc_types::{
+    DaemonState, DaemonStatePayload, IpcRequest, IpcResponse, PeerInfo, ResponseData,
+};
 use tokio::fs;
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 use tokio::net::{UnixListener, UnixStream};
@@ -62,7 +65,15 @@ async fn handle_cli_commands(mut stream: UnixStream) -> Result<(), Box<dyn Error
                     }
                 }
                 IpcRequest::Connect { target_id } => IpcResponse::Success { data: None },
-                IpcRequest::GetPendingRequests => IpcResponse::Success { data: None },
+                IpcRequest::GetPendingRequests => {
+                    let peer = PeerInfo {
+                        node_id: "1DT23".into(),
+                        name: "Nandan".into(),
+                    };
+                    IpcResponse::Success {
+                        data: Some(ResponseData::PendingList(peer)),
+                    }
+                }
                 _ => IpcResponse::Error {
                     message: "Command not fully implemented!, wait for v2".into(),
                 },
